@@ -3,6 +3,14 @@
 import sys
 import stat
 import re
+
+if sys.argv[1:] in (["-h"], ["--help"]):
+    print("Usage: python3 chmod-explain.py OCTAL_MODE")
+    print(__doc__)
+    print('Pass the mode only. Lowercase s or t includes execute, uppercase S or T indicates the special bit without execute. No files are modified.')
+    print('Example: python3 chmod-explain.py 2750')
+    sys.exit(0)
+
 s = sys.argv[1]
 if not re.fullmatch('[0-7]{3,4}',s):
     sys.exit('Expected three or four octal digits')
