@@ -17,6 +17,20 @@ rwxr-s---
 setgid
 ```
 
+## JSON Lines
+
+Write octal modes and special bits as newline-delimited JSON for use in scripts. The default text output stays unchanged.
+
+```sh
+python3 chmod-explain.py --jsonl 2750
+```
+
+First output record
+
+```json
+{"mode": "2750", "permissions": "rwxr-s---", "setuid": false, "setgid": true, "sticky": false}
+```
+
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.
