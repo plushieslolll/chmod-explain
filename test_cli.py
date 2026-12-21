@@ -27,6 +27,18 @@ class Cases(unittest.TestCase):
                 self.assertIn("Example:", result.stdout)
                 self.assertEqual(result.stderr, "")
 
+    def test_input_boundaries(self):
+        self.check([], '7\n', '------rwx')
+        self.check(['0'], '', '---------')
+        result = subprocess.run(
+            [sys.executable, SCRIPT, *['755', '644']], input='',
+            capture_output=True, text=True, timeout=5,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertTrue(result.stderr.strip())
+        self.assertEqual(result.stdout.strip(), '')
+
     def test_examples(self):
         self.check(['1777'], '', 'rwxrwxrwt\nsticky')
         self.check(['4600'], '', 'rwS------\nsetuid')
